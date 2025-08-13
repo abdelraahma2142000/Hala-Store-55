@@ -1,66 +1,17 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Icon Control</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
-        header { background-color: #333; color: white; padding: 15px; text-align: center; font-size: 1.5em; }
-        .dashboard { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 15px; padding: 20px; }
-        .icon-box { background-color: white; padding: 20px; text-align: center; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        .icon-box i { font-size: 40px; margin-bottom: 10px; transition: color 0.3s, transform 0.3s; }
-        .controls { text-align: center; padding: 15px; background-color: #fff; border-top: 1px solid #ccc; }
-        button { padding: 8px 15px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
-        .red { background-color: red; color: white; }
-        .blue { background-color: blue; color: white; }
-        .green { background-color: green; color: white; }
-        .hide { background-color: gray; color: white; }
-        .size { background-color: orange; color: white; }
-    </style>
-</head>
-<body>
-    <header>Dashboard Icon Control</header>
-
-    <div class="dashboard">
-        <div class="icon-box"><i class="fas fa-home"></i><p>Home</p></div>
-        <div class="icon-box"><i class="fas fa-user"></i><p>User</p></div>
-        <div class="icon-box"><i class="fas fa-cog"></i><p>Settings</p></div>
-        <div class="icon-box"><i class="fas fa-envelope"></i><p>Messages</p></div>
-    </div>
-
-    <div class="controls">
-        <button class="red" onclick="changeColor('red')">Red</button>
-        <button class="blue" onclick="changeColor('blue')">Blue</button>
-        <button class="green" onclick="changeColor('green')">Green</button>
-        <button class="size" onclick="changeSize()">Toggle Size</button>
-        <button class="hide" onclick="toggleIcons()">Show/Hide</button>
-    </div>
-
-    <script>
-        let large = false;
-        let visible = true;
-
-        function changeColor(color) {
-            document.querySelectorAll('.icon-box i').forEach(icon => {
-                icon.style.color = color;
-            });
-        }
-
-        function changeSize() {
-            large = !large;
-            document.querySelectorAll('.icon-box i').forEach(icon => {
-                icon.style.fontSize = large ? '60px' : '40px';
-            });
-        }
-
-        function toggleIcons() {
-            visible = !visible;
-            document.querySelectorAll('.icon-box').forEach(box => {
-                box.style.display = visible ? 'block' : 'none';
-            });
-        }
-    </script>
-</body>
-</html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hala Store Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f4f4; }
+    .login-page, .dashboard { display: none; }
+    .login-box { width: 300px; margin: 100px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .login-box h2 { text-align: center; }
+    .login-box input { width: 100%; padding: 10px; margin: 10px 0; }
+    .login-box button { width: 100%; padding: 10px; background-color: #ff69b4; color: white; border: none; cursor: pointer; }
+    header { background-color: #ff69b4; padding: 15px; color: white; text-align: center; font-size: 1.5em; }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; padding: 20px; }
+    .product { background: white; padding: 10px; border-radius: 10px
