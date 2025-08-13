@@ -1,56 +1,66 @@
 ﻿<!DOCTYPE html>
-<html lang="ar">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hala Store</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Dashboard Icon Control</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
+        header { background-color: #333; color: white; padding: 15px; text-align: center; font-size: 1.5em; }
+        .dashboard { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 15px; padding: 20px; }
+        .icon-box { background-color: white; padding: 20px; text-align: center; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .icon-box i { font-size: 40px; margin-bottom: 10px; transition: color 0.3s, transform 0.3s; }
+        .controls { text-align: center; padding: 15px; background-color: #fff; border-top: 1px solid #ccc; }
+        button { padding: 8px 15px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
+        .red { background-color: red; color: white; }
+        .blue { background-color: blue; color: white; }
+        .green { background-color: green; color: white; }
+        .hide { background-color: gray; color: white; }
+        .size { background-color: orange; color: white; }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>Hala Store</h1>
-        <nav>
-            <ul>
-                <li><a href="#home">الرئيسية</a></li>
-                <li><a href="#products">المنتجات</a></li>
-                <li><a href="#contact">اتصل بنا</a></li>
-            </ul>
-        </nav>
-    </header>
+    <header>Dashboard Icon Control</header>
 
-    <main>
-        <section id="home">
-            <h2>مرحبًا بكم في Hala Store</h2>
-            <p>أفضل الملابس النسائية بأفضل الأسعار!</p>
-        </section>
+    <div class="dashboard">
+        <div class="icon-box"><i class="fas fa-home"></i><p>Home</p></div>
+        <div class="icon-box"><i class="fas fa-user"></i><p>User</p></div>
+        <div class="icon-box"><i class="fas fa-cog"></i><p>Settings</p></div>
+        <div class="icon-box"><i class="fas fa-envelope"></i><p>Messages</p></div>
+    </div>
 
-        <section id="products">
-            <h2>المنتجات</h2>
-            <div class="product">
-                <img src="dress1.jpg" alt="فستان">
-                <h3>فستان أنيق</h3>
-                <p>سعر: 100 ريال</p>
-                <button onclick="addToCart('فستان أنيق')">أضف إلى السلة</button>
-            </div>
-            <div class="product">
-                <img src="dress2.jpg" alt="فستان">
-                <h3>فستان صيفي</h3>
-                <p>سعر: 80 ريال</p>
-                <button onclick="addToCart('فستان صيفي')">أضف إلى السلة</button>
-            </div>
-            <!-- يمكنك إضافة المزيد من المنتجات هنا -->
-        </section>
+    <div class="controls">
+        <button class="red" onclick="changeColor('red')">Red</button>
+        <button class="blue" onclick="changeColor('blue')">Blue</button>
+        <button class="green" onclick="changeColor('green')">Green</button>
+        <button class="size" onclick="changeSize()">Toggle Size</button>
+        <button class="hide" onclick="toggleIcons()">Show/Hide</button>
+    </div>
 
-        <section id="contact">
-            <h2>اتصل بنا</h2>
-            <p>للاستفسارات، يرجى مراسلتنا على: info@halastore.com</p>
-        </section>
-    </main>
+    <script>
+        let large = false;
+        let visible = true;
 
-    <footer>
-        <p>جميع الحقوق محفوظة &copy; 2023 Hala Store</p>
-    </footer>
+        function changeColor(color) {
+            document.querySelectorAll('.icon-box i').forEach(icon => {
+                icon.style.color = color;
+            });
+        }
 
-    <script src="script.js"></script>
+        function changeSize() {
+            large = !large;
+            document.querySelectorAll('.icon-box i').forEach(icon => {
+                icon.style.fontSize = large ? '60px' : '40px';
+            });
+        }
+
+        function toggleIcons() {
+            visible = !visible;
+            document.querySelectorAll('.icon-box').forEach(box => {
+                box.style.display = visible ? 'block' : 'none';
+            });
+        }
+    </script>
 </body>
 </html>
