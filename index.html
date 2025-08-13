@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hala Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Hala Store</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#products">المنتجات</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h2>مرحبًا بكم في Hala Store</h2>
+            <p>أفضل الملابس النسائية بأفضل الأسعار!</p>
+        </section>
+
+        <section id="products">
+            <h2>المنتجات</h2>
+            <div class="product">
+                <img src="dress1.jpg" alt="فستان">
+                <h3>فستان أنيق</h3>
+                <p>سعر: 100 ريال</p>
+                <button onclick="addToCart('فستان أنيق')">أضف إلى السلة</button>
+            </div>
+            <div class="product">
+                <img src="dress2.jpg" alt="فستان">
+                <h3>فستان صيفي</h3>
+                <p>سعر: 80 ريال</p>
+                <button onclick="addToCart('فستان صيفي')">أضف إلى السلة</button>
+            </div>
+            <!-- يمكنك إضافة المزيد من المنتجات هنا -->
+        </section>
+
+        <section id="contact">
+            <h2>اتصل بنا</h2>
+            <p>للاستفسارات، يرجى مراسلتنا على: info@halastore.com</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2023 Hala Store</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
